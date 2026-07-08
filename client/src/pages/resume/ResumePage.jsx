@@ -1,6 +1,4 @@
-import Sidebar from "../../components/dashboard/Sidebar";
-import Topbar from "../../components/dashboard/Topbar";
-
+import MainLayout from "../../components/layout/MainLayout";
 import ResumeHeader from "../../components/resume/ResumeHeader";
 import ResumeSidebar from "../../components/resume/ResumeSidebar";
 import PersonalInfo from "../../components/resume/PersonalInfo";
@@ -14,13 +12,7 @@ import ResumePreview from "../../components/resume/ResumePreview";
 
 function ResumePage() {
   return (
-    <div className="flex min-h-screen bg-[#020617]">
-      {/* Dashboard Sidebar */}
-      <Sidebar />
-
-      {/* Main Content */}
-      <main className="flex-1 overflow-y-auto p-8">
-        <Topbar />
+      <MainLayout>
 
         <div className="mt-8">
           <ResumeHeader />
@@ -52,8 +44,7 @@ function ResumePage() {
             <ResumePreview />
           </div>
         </div>
-      </main>
-    </div>
+        </MainLayout>
   );
 }
 

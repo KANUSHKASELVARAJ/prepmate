@@ -39,7 +39,11 @@ function AuthPage() {
 
         {/* Forms */}
 
-        {isLogin ? <LoginForm /> : <SignupForm />}
+       {isLogin ? (
+  <LoginForm setIsLogin={setIsLogin} />
+) : (
+  <SignupForm setIsLogin={setIsLogin} />
+)}
       </Card>
     </AuthLayout>
   );

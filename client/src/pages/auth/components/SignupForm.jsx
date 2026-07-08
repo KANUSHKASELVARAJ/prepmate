@@ -11,7 +11,7 @@ import toast from "react-hot-toast";
 import Input from "../../../components/common/Input";
 import Button from "../../../components/common/Button";
 
-function SignupForm() {
+function SignupForm({ setIsLogin }) {
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -231,6 +231,7 @@ function SignupForm() {
 
         <button
           type="button"
+            onClick={() => setIsLogin(true)}
           className="ml-2 font-semibold text-pink-400 hover:text-pink-300"
         >
           Login

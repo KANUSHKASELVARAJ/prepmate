@@ -1,6 +1,4 @@
-import Sidebar from "../../components/dashboard/Sidebar";
-import Topbar from "../../components/dashboard/Topbar";
-
+import MainLayout from "../../components/layout/MainLayout";
 import DSAHeader from "../../components/dsa/DSAHeader";
 import DSAStats from "../../components/dsa/DSAStats";
 import FilterBar from "../../components/dsa/FilterBar";
@@ -11,15 +9,7 @@ import ProgressChart from "../../components/dsa/ProgressChart";
 
 function DSAPage() {
   return (
-    <div className="flex min-h-screen bg-[#020617]">
-
-      {/* Sidebar */}
-      <Sidebar />
-
-      {/* Main Content */}
-      <main className="flex-1 p-8 overflow-y-auto">
-
-        <Topbar />
+      <MainLayout>
 
         <div className="mt-8">
           <DSAHeader />
@@ -49,9 +39,7 @@ function DSAPage() {
           <ProgressChart />
         </div>
 
-      </main>
-
-    </div>
+       </MainLayout>
   );
 }
 
