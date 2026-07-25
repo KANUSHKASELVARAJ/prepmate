@@ -1,6 +1,4 @@
-import { FaBuilding } from "react-icons/fa";
-
-function CompanyHeader() {
+function CompanyHeader({ onAdd }) {
   return (
     <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl md:flex-row md:items-center md:justify-between">
 
@@ -14,7 +12,10 @@ function CompanyHeader() {
         </p>
       </div>
 
-      <button className="rounded-xl bg-gradient-to-r from-pink-500 to-violet-500 px-6 py-3 font-semibold text-white transition hover:scale-105">
+      <button
+        onClick={onAdd}
+        className="rounded-xl bg-gradient-to-r from-pink-500 to-violet-500 px-6 py-3 font-semibold text-white transition hover:scale-105"
+      >
         + Add Company
       </button>
 

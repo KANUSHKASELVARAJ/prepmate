@@ -5,37 +5,40 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 
-const stats = [
-  {
-    title: "Dream Companies",
-    value: 6,
-    icon: <FaStar />,
-    color: "text-yellow-400",
-  },
-  {
-    title: "Applied",
-    value: 4,
-    icon: <FaPaperPlane />,
-    color: "text-cyan-400",
-  },
-  {
-    title: "Interviews",
-    value: 2,
-    icon: <FaCalendarAlt />,
-    color: "text-pink-400",
-  },
-  {
-    title: "Selected",
-    value: 1,
-    icon: <FaCheckCircle />,
-    color: "text-green-400",
-  },
-];
+function CompanyStats({ companies = [] }) {
+  const stats = [
+    {
+      title: "Dream Companies",
+      value: companies.filter((c) => c.dreamCompany).length,
+      icon: <FaStar />,
+      color: "text-yellow-400",
+    },
+    {
+      title: "Applied",
+      value: companies.filter((c) =>
+        ["Applied", "OA", "Interview", "HR", "Offer"].includes(c.status)
+      ).length,
+      icon: <FaPaperPlane />,
+      color: "text-cyan-400",
+    },
+    {
+      title: "Interviews",
+      value: companies.filter((c) =>
+        ["Interview", "HR"].includes(c.status)
+      ).length,
+      icon: <FaCalendarAlt />,
+      color: "text-pink-400",
+    },
+    {
+      title: "Selected",
+      value: companies.filter((c) => c.status === "Offer").length,
+      icon: <FaCheckCircle />,
+      color: "text-green-400",
+    },
+  ];
 
-function CompanyStats() {
   return (
     <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-
       {stats.map((item) => (
         <div
           key={item.title}
@@ -54,7 +57,6 @@ function CompanyStats() {
           </p>
         </div>
       ))}
-
     </div>
   );
 }

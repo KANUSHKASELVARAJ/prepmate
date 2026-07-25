@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   FaHome,
   FaUser,
@@ -14,6 +14,10 @@ import {
   FaTrophy,
   FaSignOutAlt,
 } from "react-icons/fa";
+
+import { useAuth } from "../../context/AuthContext";
+import { logoutUser } from "../../services/authService";
+import toast from "react-hot-toast";
 
 const menuItems = [
   {
@@ -49,20 +53,36 @@ const menuItems = [
     ],
   },
 ];
+
 function Sidebar() {
+  const navigate = useNavigate();
+  const { user, setUser } = useAuth();
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+    } catch (error) {
+      console.log(error);
+    }
+
+    localStorage.removeItem("token");
+    setUser(null);
+
+    toast.success("Logged out successfully");
+
+    navigate("/auth");
+  };
+
   return (
     <aside className="sticky top-0 flex h-screen w-72 flex-col border-r border-white/10 bg-[#0B1120] px-5 py-6">
 
       {/* Logo */}
-
       <div className="flex items-center gap-4">
-
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-pink-500 to-violet-600 text-2xl font-bold text-white shadow-lg">
           P
         </div>
 
         <div>
-
           <h1 className="text-2xl font-bold text-white">
             PREPMATE
           </h1>
@@ -70,15 +90,11 @@ function Sidebar() {
           <p className="text-sm text-gray-400">
             AI Placement Platform
           </p>
-
         </div>
-
       </div>
 
       {/* Navigation */}
-
       <div className="mt-10 flex-1 overflow-y-auto">
-
         {menuItems.map((section) => (
           <div key={section.title} className="mb-8">
 
@@ -87,7 +103,6 @@ function Sidebar() {
             </h3>
 
             <div className="space-y-2">
-
               {section.items.map((item) => (
                 <NavLink
                   key={item.name}
@@ -105,34 +120,31 @@ function Sidebar() {
                   <span className="font-medium">
                     {item.name}
                   </span>
-
                 </NavLink>
               ))}
-
             </div>
 
           </div>
         ))}
-
       </div>
-            {/* Bottom Profile */}
 
+      {/* Bottom Profile */}
       <div className="mt-4 border-t border-white/10 pt-5">
 
         <div className="mb-4 flex items-center gap-4 rounded-2xl bg-white/5 p-4">
 
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-pink-500 to-violet-600 text-lg font-bold text-white">
-            K
+            {user?.fullName?.charAt(0)?.toUpperCase() || "U"}
           </div>
 
           <div>
 
             <h3 className="font-semibold text-white">
-              Kanushka Selvaraj
+              {user?.fullName || "Guest User"}
             </h3>
 
             <p className="text-sm text-gray-400">
-              Student
+              {user?.email || "Not Logged In"}
             </p>
 
           </div>
@@ -140,12 +152,12 @@ function Sidebar() {
         </div>
 
         <button
+          onClick={handleLogout}
           className="flex w-full items-center justify-center gap-3 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-red-400 transition hover:bg-red-500 hover:text-white"
         >
           <FaSignOutAlt />
 
           Logout
-
         </button>
 
       </div>

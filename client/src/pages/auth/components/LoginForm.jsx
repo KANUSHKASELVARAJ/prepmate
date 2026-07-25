@@ -4,6 +4,10 @@ import toast from "react-hot-toast";
 
 import Input from "../../../components/common/Input";
 import Button from "../../../components/common/Button";
+import { useNavigate } from "react-router-dom";
+import { loginUser } from "../../../services/authService";
+import { useAuth } from "../../../context/AuthContext";
+
 
 function LoginForm({ setIsLogin }) {
   const [formData, setFormData] = useState({
@@ -14,6 +18,8 @@ function LoginForm({ setIsLogin }) {
 
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+const { setUser } = useAuth();
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
@@ -44,21 +50,39 @@ function LoginForm({ setIsLogin }) {
     return newErrors;
   }
 
-  function handleSubmit(e) {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    const validationErrors = validate();
-    setErrors(validationErrors);
+  const validationErrors = validate();
+  setErrors(validationErrors);
 
-    if (Object.keys(validationErrors).length > 0) return;
+  if (Object.keys(validationErrors).length > 0) return;
 
-    setLoading(true);
+  setLoading(true);
 
-    setTimeout(() => {
-      setLoading(false);
-      toast.success("Login Successful 🚀");
-    }, 1500);
+  try {
+    const response = await loginUser({
+      email: formData.email,
+      password: formData.password,
+    });
+
+    // Save JWT
+    localStorage.setItem("token", response.data.token);
+
+    // Save User
+    setUser(response.data.user);
+
+    toast.success("Login Successful 🚀");
+
+    navigate("/dashboard");
+  } catch (error) {
+    toast.error(
+      error.response?.data?.message || "Login Failed"
+    );
+  } finally {
+    setLoading(false);
   }
+};
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
@@ -155,13 +179,13 @@ function LoginForm({ setIsLogin }) {
       {/* Signup */}
       <p className="text-center text-gray-400">
         Don't have an account?{" "}
-        <button
-          type="button"
-           onClick={() => setIsLogin(false)}
-          className="font-semibold text-pink-400 hover:text-pink-300"
-        >
-          Sign Up
-        </button>
+       <button
+  type="button"
+  onClick={() => setIsLogin(false)}
+  className="font-semibold text-pink-400 hover:text-pink-300"
+>
+  Sign Up
+</button>
       </p>
     </form>
   );

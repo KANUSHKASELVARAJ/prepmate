@@ -1,40 +1,44 @@
+import { useEffect } from "react";
 import CompanyCard from "./CompanyCard";
+import { getCompanies } from "../../services/companyService";
 
-const companies = [
-  {
-    id: 1,
-    name: "Google",
-    role: "Software Engineer Intern",
-    dream: true,
-    status: "Preparing",
-    oa: "15 Aug",
-    technical: "20 Aug",
-    hr: "25 Aug",
-    notes: "Revise Graphs & Dynamic Programming",
-  },
-  {
-    id: 2,
-    name: "Microsoft",
-    role: "SDE Intern",
-    dream: true,
-    status: "Applied",
-    oa: "18 Aug",
-    technical: "-",
-    hr: "-",
-    notes: "Practice System Design basics",
-  },
-];
+function CompanyList({
+  companies,
+  setCompanies,
+  refresh,
+  onEdit,
+}) {
 
-function CompanyList() {
+  const fetchCompanies = async () => {
+    try {
+      const res = await getCompanies();
+      setCompanies(res.data.companies);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchCompanies();
+  }, [refresh]);
+
   return (
     <div className="grid gap-6">
 
-      {companies.map((company) => (
-        <CompanyCard
-          key={company.id}
-          company={company}
-        />
-      ))}
+      {companies.length === 0 ? (
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-10 text-center text-gray-400">
+          No companies added yet.
+        </div>
+      ) : (
+        companies.map((company) => (
+          <CompanyCard
+            key={company._id}
+            company={company}
+            onEdit={onEdit}
+            onDelete={fetchCompanies}
+          />
+        ))
+      )}
 
     </div>
   );

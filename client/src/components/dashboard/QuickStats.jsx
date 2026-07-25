@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   FaCode,
   FaFileAlt,
@@ -5,38 +6,66 @@ import {
   FaProjectDiagram,
 } from "react-icons/fa";
 
-const stats = [
-  {
-    title: "DSA Problems",
-    value: "120",
-    subtitle: "Solved",
-    icon: <FaCode />,
-    color: "text-pink-400",
-  },
-  {
-    title: "Resume",
-    value: "85%",
-    subtitle: "Completed",
-    icon: <FaFileAlt />,
-    color: "text-cyan-400",
-  },
-  {
-    title: "Companies",
-    value: "12",
-    subtitle: "Preparing",
-    icon: <FaBuilding />,
-    color: "text-violet-400",
-  },
-  {
-    title: "Projects",
-    value: "5",
-    subtitle: "Built",
-    icon: <FaProjectDiagram />,
-    color: "text-yellow-400",
-  },
-];
+import { getDashboard } from "../../services/dashboardService";
 
 function QuickStats() {
+  const [dashboard, setDashboard] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchDashboard = async () => {
+      try {
+        const res = await getDashboard();
+        setDashboard(res.data.dashboard);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDashboard();
+  }, []);
+
+  const stats = [
+    {
+      title: "DSA Problems",
+      value: dashboard?.dsaSolved ?? 0,
+      subtitle: "Solved",
+      icon: <FaCode />,
+      color: "text-pink-400",
+    },
+    {
+      title: "Resume",
+      value: `${dashboard?.resumeScore ?? 0}%`,
+      subtitle: "Completed",
+      icon: <FaFileAlt />,
+      color: "text-cyan-400",
+    },
+    {
+      title: "Companies",
+      value: dashboard?.companiesApplied ?? 0,
+      subtitle: "Preparing",
+      icon: <FaBuilding />,
+      color: "text-violet-400",
+    },
+    {
+      title: "Projects",
+      value: dashboard?.projects ?? 0,
+      subtitle: "Built",
+      icon: <FaProjectDiagram />,
+      color: "text-yellow-400",
+    },
+  ];
+
+  if (loading) {
+    return (
+      <div className="text-center text-white py-10">
+        Loading Dashboard...
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
       {stats.map((item) => (

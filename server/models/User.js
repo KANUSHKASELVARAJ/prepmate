@@ -29,6 +29,46 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+  
+  college: {
+  type: String,
+  default: "Easwari Engineering College",
+},
+
+branch: {
+  type: String,
+  default: "B.Tech Information Technology",
+},
+
+batch: {
+  type: String,
+  default: "2027",
+},
+
+cgpa: {
+  type: Number,
+  default: 0,
+},
+
+github: {
+  type: String,
+  default: "",
+},
+
+linkedin: {
+  type: String,
+  default: "",
+},
+
+leetcode: {
+  type: String,
+  default: "",
+},
+
+    bio: {
+      type: String,
+      default: "",
+    },
   },
   {
     timestamps: true,

@@ -10,6 +10,10 @@ import toast from "react-hot-toast";
 
 import Input from "../../../components/common/Input";
 import Button from "../../../components/common/Button";
+import { useNavigate } from "react-router-dom";
+import { registerUser } from "../../../services/authService";
+import { useAuth } from "../../../context/AuthContext";
+
 
 function SignupForm({ setIsLogin }) {
   const [formData, setFormData] = useState({
@@ -22,6 +26,8 @@ function SignupForm({ setIsLogin }) {
 
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+const { setUser } = useAuth();
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -79,22 +85,41 @@ function SignupForm({ setIsLogin }) {
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    const validationErrors = validate();
+  const validationErrors = validate();
+  setErrors(validationErrors);
 
-    setErrors(validationErrors);
+  if (Object.keys(validationErrors).length > 0) return;
 
-    if (Object.keys(validationErrors).length > 0) return;
+  setLoading(true);
 
-    setLoading(true);
+  try {
+    const response = await registerUser({
+      fullName: formData.fullName,
+      email: formData.email,
+      password: formData.password,
+    });
 
-    setTimeout(() => {
-      setLoading(false);
-      toast.success("Account Created Successfully 🎉");
-    }, 1500);
-  };
+    // Save JWT token
+    localStorage.setItem("token", response.data.token);
+
+    // Save logged-in user
+    setUser(response.data.user);
+
+    toast.success("Account Created Successfully 🎉");
+
+    // Redirect to dashboard
+    navigate("/dashboard");
+  } catch (error) {
+    toast.error(
+      error.response?.data?.message || "Registration Failed"
+    );
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">

@@ -4,8 +4,11 @@ const dotenv = require("dotenv");
 const cookieParser = require("cookie-parser");
 const testRoutes = require("./routes/testRoutes");
 const authRoutes = require("./routes/authRoutes");
-dotenv.config();
-
+const dashboardRoutes = require("./routes/dashboardRoutes");
+const goalRoutes = require("./routes/goalRoutes");
+const eventRoutes = require("./routes/eventRoutes");dotenv.config();
+const companyRoutes = require("./routes/companyRoutes");
+//const activityRoutes = require("./routes/activityRoutes");
 const app = express();
 
 app.use(cors());
@@ -13,7 +16,11 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/test", testRoutes);
-
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/goals", goalRoutes);
+app.use("/api/events", eventRoutes);
+app.use("/api/companies", companyRoutes);
+//app.use("/api/activity", activityRoutes);
 app.use(cookieParser());
 
 app.get("/", (req, res) => {
