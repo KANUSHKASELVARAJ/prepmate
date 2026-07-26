@@ -1,35 +1,46 @@
+import { useState } from "react";
+
 import MainLayout from "../../components/layout/MainLayout";
 
 import ProfileHeader from "../../components/profile/ProfileHeader";
 import ProfileCard from "../../components/profile/ProfileCard";
 import ProfileStats from "../../components/profile/ProfileStats";
-import ActivityCard from "../../components/profile/ActivityCard";
+import EditProfileModal from "../../components/profile/EditProfileModal";
 
 function ProfilePage() {
+
+  const [openModal, setOpenModal] = useState(false);
+
+  const [refresh, setRefresh] = useState(false);
+
   return (
-      <MainLayout>
+    <MainLayout>
 
-        <div className="mt-8">
-          <ProfileHeader />
+      <div className="mt-8">
+        <ProfileHeader
+          onEdit={() => setOpenModal(true)}
+        />
+      </div>
+
+      <div className="grid gap-8 mt-8 lg:grid-cols-3">
+
+        <ProfileCard refresh={refresh} />
+
+        <div className="lg:col-span-2">
+
+          <ProfileStats refresh={refresh} />
+
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8 mt-8">
+      </div>
 
-          <div>
-            <ProfileCard />
-          </div>
+      <EditProfileModal
+        open={openModal}
+        onClose={() => setOpenModal(false)}
+        onUpdated={() => setRefresh(!refresh)}
+      />
 
-          <div className="lg:col-span-2">
-            <ProfileStats />
-          </div>
-
-        </div>
-
-        <div className="mt-8">
-          <ActivityCard />
-        </div>
-
-        </MainLayout>
+    </MainLayout>
   );
 }
 

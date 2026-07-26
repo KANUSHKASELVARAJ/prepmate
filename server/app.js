@@ -10,7 +10,7 @@ const eventRoutes = require("./routes/eventRoutes");dotenv.config();
 const companyRoutes = require("./routes/companyRoutes");
 //const activityRoutes = require("./routes/activityRoutes");
 const app = express();
-
+const profileRoutes=require("./routes/profileRoutes");
 app.use(cors());
 
 app.use(express.json());
@@ -23,6 +23,7 @@ app.use("/api/companies", companyRoutes);
 //app.use("/api/activity", activityRoutes);
 app.use(cookieParser());
 
+app.use("/api/profile",profileRoutes);
 app.get("/", (req, res) => {
   res.send("PREPMATE Backend Running 🚀");
 });

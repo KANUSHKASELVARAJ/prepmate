@@ -1,23 +1,53 @@
-import { FaEnvelope, FaUniversity, FaGraduationCap } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import {
+  FaEnvelope,
+  FaUniversity,
+  FaGraduationCap,
+} from "react-icons/fa";
+
+import { getProfile } from "../../services/profileService";
 
 function ProfileCard() {
+  const [profile, setProfile] = useState(null);
+
+  useEffect(() => {
+    fetchProfile();
+  }, []);
+
+  const fetchProfile = async () => {
+    try {
+      const res = await getProfile();
+      setProfile(res.data.profile);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  if (!profile) {
+    return (
+      <div className="rounded-2xl border border-white/10 bg-white/5 p-8 text-center text-white">
+        Loading...
+      </div>
+    );
+  }
+
   return (
     <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl">
 
       <div className="flex flex-col items-center">
 
         <img
-          src="https://ui-avatars.com/api/?name=Student"
+          src={profile.avatar}
           alt="profile"
-          className="w-28 h-28 rounded-full"
+          className="h-28 w-28 rounded-full"
         />
 
         <h2 className="mt-5 text-2xl font-bold text-white">
-          Kanushka Selvaraj
+          {profile.name}
         </h2>
 
         <p className="text-pink-400">
-          B.Tech Information Technology
+          {profile.degree}
         </p>
 
       </div>
@@ -25,18 +55,18 @@ function ProfileCard() {
       <div className="mt-8 space-y-4 text-gray-300">
 
         <p>
-          <FaEnvelope className="inline mr-3" />
-          kanushka@email.com
+          <FaEnvelope className="mr-3 inline" />
+          {profile.email}
         </p>
 
         <p>
-          <FaUniversity className="inline mr-3" />
-          Easwari Engineering College
+          <FaUniversity className="mr-3 inline" />
+          {profile.college}
         </p>
 
         <p>
-          <FaGraduationCap className="inline mr-3" />
-          Batch 2027
+          <FaGraduationCap className="mr-3 inline" />
+          Batch {profile.batch}
         </p>
 
       </div>
